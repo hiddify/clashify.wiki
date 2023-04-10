@@ -32,24 +32,14 @@ If there is a `profile-update-interval` field in the response header, the config
 ```
 profile-update-interval: 12
 ```
-
-####subscription-userinfo
+ 
+#### subscription-userinfo
 
 If the `subscription-userinfo` field exists in the response header, its corresponding traffic and expiration information will be displayed in the Profiles module, [specification reference here](https://github.com/crossutility/Quantumult/blob/master/extra-subscription-feature.md)
 
 ```
 subscription-userinfo: upload=455727941; download=6174315083; totl=1073741824000; expire=1671815872
 ```
-
-::: tip
-In addition, CFW supports identifying `subscription-userinfo` added in the first line of the configuration file, the format starts with `#` and ends with `;`. example
-
-```
-# upload=455727941; download=6174315083; total=1073741824000; expire=1671815872;
-```
-
-Therefore, you can use the preprocessing script to periodically update the subscription information in the local configuration file, [reference case](https://docs.cfw.lbyczf.com/contents/parser.html#Add subscription information to the local configuration file).
-:::
 
 #### profile-web-page-url
 
@@ -67,3 +57,19 @@ total=<total>
 ```
 
 The usage information will be fetched by HEAD option whenever user open the application or every 1 minute (when user is focused in the application)
+If any of those fields are empty the corresponding data will not be shown.
+
+## [Example Clash File](https://github.com/MetaCubeX/Clash.Meta/wiki/Configuring-example#general)
+## Example Encoded Proxy link
+```
+vless%3A%2F%2F64177752-4266-4e00-94e3-1b8ececc6623%40ip.sslip.io%3A80%3Fsecurity%3Dnone%26sni%3Dip.sslip.io%26type%3Dws%26alpn%3Dhttp%2F1.1%26path%3D%2F2LBLzR6NsjNkCN830caotU%26host%3Dip.sslip.io%26encryption%3Dnone%26fp%3Dchrome%26headerType%3DNone%23http_WS_direct_vless_%D8%AA%D8%B3%D8%AA%0A
+```
+
+## Example Sub link
+```
+# http_WS_direct_vless تست 
+vless://64177752-4266-4e00-94e3-1b8ececc6623@ip.sslip.io:80?security=none&sni=ip.sslip.io&type=ws&alpn=http/1.1&path=/2LBLzR6NsjNkCN830caotU&host=ip.sslip.io&encryption=none&fp=chrome&headerType=None#http_WS_direct_vless_تست
+
+# http_WS_direct_vmess تست 
+vmess://64177752-4266-4e00-94e3-1b8ececc6623@ip.sslip.io:80?security=none&sni=ip.sslip.io&type=ws&alpn=http/1.1&path=/2LBLzR6NsjNkCN830caotU&host=ip.sslip.io&encryption=none&fp=chrome&headerType=None#http_WS_direct_vless_تست
+```
