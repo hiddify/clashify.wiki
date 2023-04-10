@@ -59,8 +59,13 @@ subscription-userinfo: upload=455727941; download=6174315083; totl=1073741824000
 
 #### profile-web-page-url
 
-If the `profile-web-page-url` field exists in the response header, the `Open web page` option will be displayed in the profile menu, allowing the user to jump to the corresponding portal home page
+If the `profile-web-page-url` field exists in the response header, the `Open web page` option will be displayed in the profile, allowing the user to jump to the corresponding portal home page
 
+#### support-url
+
+If the `support-url` field exists in the response header, the `support` option will be displayed in the profile, allowing the user to jump to the corresponding portal home page
+
+#### Example
 
 ![image](https://user-images.githubusercontent.com/114227601/230938537-db2b697c-fa58-41fb-a2d7-b11f749d5de8.png)
 In this example:
