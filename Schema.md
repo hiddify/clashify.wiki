@@ -16,7 +16,7 @@ hiddify://install-proxy?url=<encoded v2ray proxy share link>#<name>
 ```
 ### Examples:
 
-##### [Example Clash URI content](https://github.com/MetaCubeX/Clash.Meta/wiki/Configuring-example#general)
+##### [Example Clash URI content](https://github.com/MetaCubeX/Clash.Meta/blob/Meta/docs/config.yaml)
 ##### Example Sub link content
 ```
 # http_WS_direct_vless تست 
