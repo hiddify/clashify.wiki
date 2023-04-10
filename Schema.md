@@ -1,4 +1,4 @@
-#URL Scheme
+# URL Scheme
 We extend the protocol defined [here](https://docs.cfw.lbyczf.com/contents/urlscheme.html#%E4%B8%8B%E8%BD%BD%E9%85%8D%E7%BD%AE).
 
 ## Download configuration
@@ -13,6 +13,17 @@ clash://install-proxy?url=<encoded v2ray proxy share link>#<name>
 hiddify://install-config?url=<encoded clash config URI>#<name>
 hiddify://install-sub?url=<encoded v2ray config URI>#<name>
 hiddify://install-proxy?url=<encoded v2ray proxy share link>#<name>
+```
+### Examples:
+
+##### [Example Clash URI content](https://github.com/MetaCubeX/Clash.Meta/wiki/Configuring-example#general)
+##### Example Sub link content
+```
+# http_WS_direct_vless تست 
+vless://64177752-4266-4e00-94e3-1b8ececc6623@ip.sslip.io:80?security=none&sni=ip.sslip.io&type=ws&alpn=http/1.1&path=/2LBLzR6NsjNkCN830caotU&host=ip.sslip.io&encryption=none&fp=chrome&headerType=None#http_WS_direct_vless_تست
+
+# http_WS_direct_vmess تست 
+vmess://64177752-4266-4e00-94e3-1b8ececc6623@ip.sslip.io:80?security=none&sni=ip.sslip.io&type=ws&alpn=http/1.1&path=/2LBLzR6NsjNkCN830caotU&host=ip.sslip.io&encryption=none&fp=chrome&headerType=None#http_WS_direct_vless_تست
 ```
 
 ### Response headers
@@ -58,18 +69,3 @@ total=<total>
 
 The usage information will be fetched by HEAD option whenever user open the application or every 1 minute (when user is focused in the application)
 If any of those fields are empty the corresponding data will not be shown.
-
-## [Example Clash File](https://github.com/MetaCubeX/Clash.Meta/wiki/Configuring-example#general)
-## Example Encoded Proxy link
-```
-vless%3A%2F%2F64177752-4266-4e00-94e3-1b8ececc6623%40ip.sslip.io%3A80%3Fsecurity%3Dnone%26sni%3Dip.sslip.io%26type%3Dws%26alpn%3Dhttp%2F1.1%26path%3D%2F2LBLzR6NsjNkCN830caotU%26host%3Dip.sslip.io%26encryption%3Dnone%26fp%3Dchrome%26headerType%3DNone%23http_WS_direct_vless_%D8%AA%D8%B3%D8%AA%0A
-```
-
-## Example Sub link
-```
-# http_WS_direct_vless تست 
-vless://64177752-4266-4e00-94e3-1b8ececc6623@ip.sslip.io:80?security=none&sni=ip.sslip.io&type=ws&alpn=http/1.1&path=/2LBLzR6NsjNkCN830caotU&host=ip.sslip.io&encryption=none&fp=chrome&headerType=None#http_WS_direct_vless_تست
-
-# http_WS_direct_vmess تست 
-vmess://64177752-4266-4e00-94e3-1b8ececc6623@ip.sslip.io:80?security=none&sni=ip.sslip.io&type=ws&alpn=http/1.1&path=/2LBLzR6NsjNkCN830caotU&host=ip.sslip.io&encryption=none&fp=chrome&headerType=None#http_WS_direct_vless_تست
-```
