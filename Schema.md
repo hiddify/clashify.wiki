@@ -1,0 +1,69 @@
+#URL Scheme
+We extend the protocol defined [here](https://docs.cfw.lbyczf.com/contents/urlscheme.html#%E4%B8%8B%E8%BD%BD%E9%85%8D%E7%BD%AE).
+
+## Download configuration
+
+Supports quick import of configuration files using URL Scheme:
+
+```
+clash://install-config?url=<encoded clash config URI>#<name>
+clash://install-sub?url=<encoded v2ray config URI>#<name>
+clash://install-proxy?url=<encoded v2ray proxy share link>#<name>
+
+hiddify://install-config?url=<encoded clash config URI>#<name>
+hiddify://install-sub?url=<encoded v2ray config URI>#<name>
+hiddify://install-proxy?url=<encoded v2ray proxy share link>#<name>
+```
+
+### Response headers
+
+#### content-disposition
+
+If there is <name> in the url, we use <name> for the name otherwise if `content-disposition` field in the response header, use the value corresponding to `filename` as the configuration file name, otherwise use the last part of the URL as the configuration file name. Any `.yaml` or `.yml` will be removed
+
+```
+content-disposition: attachment; filename="abc.yaml"
+```
+
+#### profile-update-interval
+
+If there is a `profile-update-interval` field in the response header, the configuration file automatic update interval is set to the corresponding value, in hours
+
+```
+profile-update-interval: 12
+```
+
+####subscription-userinfo
+
+If the `subscription-userinfo` field exists in the response header, its corresponding traffic and expiration information will be displayed in the Profiles module, [specification reference here](https://github.com/crossutility/Quantumult/blob/master/extra-subscription-feature.md)
+
+```
+subscription-userinfo: upload=455727941; download=6174315083; totl=1073741824000; expire=1671815872
+```
+
+::: tip
+In addition, CFW supports identifying `subscription-userinfo` added in the first line of the configuration file, the format starts with `#` and ends with `;`. example
+
+```
+# upload=455727941; download=6174315083; total=1073741824000; expire=1671815872;
+```
+
+Therefore, you can use the preprocessing script to periodically update the subscription information in the local configuration file, [reference case](https://docs.cfw.lbyczf.com/contents/parser.html#Add subscription information to the local configuration file).
+:::
+
+#### profile-web-page-url
+
+If the `profile-web-page-url` field exists in the response header, the `Open web page` option will be displayed in the profile menu, allowing the user to jump to the corresponding portal home page
+
+
+![image](https://user-images.githubusercontent.com/114227601/230938537-db2b697c-fa58-41fb-a2d7-b11f749d5de8.png)
+In this example:
+```
+پروفایل یک = <name>
+usage=<download>+<upload> (if more than 80% of total :yellow,  more than 100% :red)
+total=<total>
+روزباقیمانه=relative date of <expire> (if less than 7 days: yellow, less than zero: red)
+مشاهده= open browser with <profile-web-page-url>
+```
+
+The usage information will be fetched by HEAD option whenever user open the application or every 1 minute (when user is focused in the application)
